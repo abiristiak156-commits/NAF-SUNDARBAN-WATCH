@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAF-SUNDARBAN-WATCH | Riverine & Mangrove Border AI</title>
+<style>
+  body { background:#040c10; color:#e2e8f0; font-family:Consolas,monospace; padding:18px; margin:0; }
+  header { display:flex; justify-content:space-between; border-bottom:1px solid #0f766e; padding-bottom:12px; margin-bottom:16px; flex-wrap:wrap; }
+  h1 { color:#14b8a6; font-size:1.35rem; margin:0; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:16px; }
+  @media(max-width:850px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:#09191f; border:1px solid #0f766e; border-radius:8px; padding:14px; }
+  canvas { width:100%; height:340px; background:#03080b; border:1px solid #0f766e; border-radius:6px; display:block; }
+  button { background:#0d9488; color:#fff; border:none; padding:9px 13px; font-weight:bold; border-radius:5px; cursor:pointer; margin:10px 6px 0 0; font-size:0.82rem; }
+  button.red { background:#e11d48; }
+  .box { background:#051014; border-left:4px solid #14b8a6; padding:9px; margin-bottom:9px; font-size:0.84rem; line-height:1.45; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>NAF-SUNDARBAN-WATCH // RIVERINE & MANGROVE C2</h1><small style="color:#5eead4;">Naf River Radar, Sundarban Sonar, Thermal-LiDAR & Hotspot Forecast</small></div>
+  <div style="text-align:right;color:#38bdf8;font-size:0.85rem;"><strong>Istiak Abir & Nusrat Jahan Orin</strong><br><small style="color:#94a3b8;">Department of ICE, BAUET</small></div>
+</header>
+<div class="grid">
+  <div class="card">
+    <canvas id="riverCanvas" width="560" height="340"></canvas>
+    <button class="red" onclick="simRiver('BOAT')">Track Naf Smuggling Boat</button>
+    <button onclick="simRiver('CREEK')">Sundarban Sonar & LiDAR Scan</button>
+  </div>
+  <div class="card">
+    <div class="box" id="m2"><strong>MODULE 2 (NAF-GUARD RADAR):</strong> Riverine Night-Vision Radar Active</div>
+    <div class="box" id="m9" style="border-color:#38bdf8;"><strong>MODULE 9 (SUNDARBAN-SONAR):</strong> Mangrove Creek Hydrophones Listening</div>
+    <div class="box" id="m6" style="border-color:#f59e0b;"><strong>MODULE 6 (SMUGGLE-PREDICT):</strong> High-Tide Risk Score: 91% (Teknaf Sector)</div>
+    <div class="box" id="m11" style="border-color:#a855f7;"><strong>MODULE 11 (THERMAL + LiDAR):</strong> Border Corridor Classifier Armed</div>
+    <div class="box" id="m15" style="border-color:#f43f5e;"><strong>MODULE 15 (CAMP GEO-FENCE):</strong> Night Perimeter Monitored</div>
+  </div>
+</div>
+<script>
+const c = document.getElementById('riverCanvas'), ctx = c.getContext('2d');
+function drawRiver(mode){
+  ctx.clearRect(0,0,560,340);
+  // Naf River Channel
+  ctx.fillStyle='#06202b'; ctx.fillRect(0,115,560,110);
+  ctx.fillStyle='#2dd4bf'; ctx.fillText('NAF RIVER / MANGROVE ESTUARY CORRIDOR',150,105);
+  ctx.fillStyle='#38bdf8'; ctx.fillRect(70,255,18,18); ctx.fillText('BGB RIVER PATROL HQ',45,288);
+
+  if(mode==='BOAT'){
+    ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(410,165,9,0,Math.PI*2); ctx.fill();
+    ctx.fillText('DARK SMUGGLING BOAT (22.5 kts)',330,148);
+    ctx.strokeStyle='#fbbf24'; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(88,255); ctx.lineTo(410,165); ctx.stroke();
+  } else if(mode==='CREEK'){
+    ctx.fillStyle='#a855f7'; ctx.beginPath(); ctx.arc(240,185,8,0,Math.PI*2); ctx.fill();
+    ctx.fillText('SUBSURFACE DIVER (1850 Hz)',185,208);
+    ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.arc(330,65,7,0,Math.PI*2); ctx.fill();
+    ctx.fillText('LiDAR HUMAN TARGET (36.8°C)',265,50);
+  }
+}
+function simRiver(mode){
+  drawRiver(mode);
+  if(mode==='BOAT'){
+    document.getElementById('m2').innerHTML = `<strong>MODULE 2 (NAF-GUARD):</strong> <span style="color:#f43f5e;">Smuggling Vessel Locked!</span> Speed: 22.5 kts (Lights Off)`;
+    document.getElementById('m6').innerHTML = `<strong>MODULE 6 (SMUGGLE-PREDICT):</strong> High-tide night corridor match -> Patrol boat dispatched`;
+  } else {
+    document.getElementById('m9').innerHTML = `<strong>MODULE 9 (SUNDARBAN-SONAR):</strong> <span style="color:#38bdf8;">Creek Anomaly!</span> Hydrophone splash 68.4 dB`;
+    document.getElementById('m11').innerHTML = `<strong>MODULE 11 (THERMAL+LiDAR):</strong> Human intruder separated from wildlife (Height: 1.72m)`;
+    document.getElementById('m15').innerHTML = `<strong>MODULE 15 (CAMP GEO-FENCE):</strong> Night boundary breach logged & alerted`;
+  }
+}
+drawRiver(null);
+</script>
+</body>
+</html>
